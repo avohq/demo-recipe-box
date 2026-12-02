@@ -1,15 +1,14 @@
-import { useState } from "react";
 import { cuisineCode, type Recipe } from "../recipes";
 import { BookmarkIcon, ClockIcon, StarIcon } from "./icons";
 
 interface Props {
   recipe: Recipe;
+  saved: boolean;
   onOpen: (recipe: Recipe) => void;
+  onSave: (recipe: Recipe) => void;
 }
 
-export function RecipeCard({ recipe, onOpen }: Props) {
-  const [saved, setSaved] = useState(false);
-
+export function RecipeCard({ recipe, saved, onOpen, onSave }: Props) {
   const open = () => {
     // TODO(Avo): track that a recipe was viewed, e.g. Avo.recipeViewed({ ... }).
     // The recipe (id, name, cuisine, cook time) is available as `recipe`.
@@ -19,7 +18,7 @@ export function RecipeCard({ recipe, onOpen }: Props) {
   const save = () => {
     // TODO(Avo): track that a recipe was saved, e.g. Avo.recipeSaved({ ... }).
     // The signed-in user is available from `currentUser` in ../session.
-    setSaved(true);
+    onSave(recipe);
   };
 
   return (
@@ -29,11 +28,7 @@ export function RecipeCard({ recipe, onOpen }: Props) {
         <button className="recipe-name" onClick={open}>
           {recipe.name}
         </button>
-        <div className="recipe-meta">
-          <span>{recipe.cuisine}</span>
-          <span className="meta-item"><ClockIcon /> {recipe.cookTimeMinutes} min</span>
-          <span className="meta-item rating"><StarIcon /> {recipe.rating.toFixed(1)}</span>
-        </div>
+        <RecipeMeta recipe={recipe} />
       </div>
       <button className={`save${saved ? " saved" : ""}`} onClick={save} disabled={saved}>
         <BookmarkIcon filled={saved} />
@@ -42,3 +37,14 @@ export function RecipeCard({ recipe, onOpen }: Props) {
     </li>
   );
 }
+
+export function RecipeMeta({ recipe }: { recipe: Recipe }) {
+  return (
+    <div className="recipe-meta">
+      <span>{recipe.cuisine}</span>
+      <span className="meta-item"><ClockIcon /> {recipe.cookTimeMinutes} min</span>
+      <span className="meta-item rating"><StarIcon /> {recipe.rating.toFixed(1)}</span>
+    </div>
+  );
+}
+

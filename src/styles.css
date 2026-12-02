@@ -14,12 +14,7 @@ button { font: inherit; }
 .header { background: var(--surface); border-bottom: 1px solid var(--border); }
 .header-inner { max-width: 960px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; color: var(--text); text-decoration: none; }
-.nav { display: flex; gap: 22px; }
-.nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
-.nav a.active { color: var(--text); font-weight: 600; }
-.search { margin-left: auto; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); width: 240px; }
-.search input { border: 0; outline: 0; font: inherit; font-size: 14px; color: var(--text); width: 100%; background: transparent; }
-.avatar { width: 32px; height: 32px; border-radius: 50%; background: #e5e7eb; color: var(--text); font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+.avatar { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #e5e7eb; color: var(--text); font-size: 12px; font-weight: 600; display: grid; place-items: center; }
 
 .page { max-width: 960px; margin: 0 auto; padding: 36px 24px 96px; }
 .page-head h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
@@ -47,7 +42,9 @@ button { font: inherit; }
 .save:hover { border-color: #cfccc5; background: #fafaf9; }
 .save.saved { background: var(--accent); border-color: var(--accent); color: #fff; cursor: default; }
 
-@media (max-width: 760px) {
-  .nav { display: none; }
-  .search { width: 180px; }
-}
+.overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45); display: grid; place-items: center; padding: 24px; }
+.detail { position: relative; width: 100%; max-width: 440px; background: var(--surface); border-radius: 14px; padding: 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
+.detail h2 { margin: 16px 0 4px; font-size: 22px; letter-spacing: -0.01em; }
+.detail p { margin: 14px 0 0; color: var(--text); }
+.detail-close { position: absolute; top: 14px; right: 14px; border: 0; background: none; color: var(--muted); padding: 6px; border-radius: 8px; cursor: pointer; display: grid; }
+.detail-close:hover { background: #f3f4f6; color: var(--text); }
