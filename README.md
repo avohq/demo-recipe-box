@@ -31,7 +31,7 @@ grep -rn "TODO(Avo)" src
    ```
    To work on an Avo branch, run `npx avo checkout <branch>` before you pull. Commit `avo.json` and `src/avo/Avo.ts`. Don't edit `Avo.ts` by hand; run `npx avo pull` again whenever the plan changes.
    Docs: [Using the Avo CLI](https://www.avo.app/docs/implementation/cli)
-3. **Initialize Avo** in `src/analytics.ts`. The file has an example that logs events to the browser console, so you don't need a real analytics destination for the pilot.
+3. **Initialize Avo** in `src/analytics.ts`. The file has an example that logs events to the browser console, so you don't need a real analytics destination for the pilot. It uses Avo's Dev environment under `npm run dev` and Prod in production builds.
    Docs: [Codegen in TypeScript](https://www.avo.app/docs/reference/avo-codegen/programming-languages/typescript), [Destinations](https://www.avo.app/docs/reference/avo-codegen/destinations)
 4. **Call the generated functions** where the TODOs are in `src/components/RecipeCard.tsx`, then run `npm run typecheck`. Codegen's types catch missing or wrong properties at compile time.
 

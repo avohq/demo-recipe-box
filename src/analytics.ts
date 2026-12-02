@@ -21,7 +21,9 @@
 //     unidentify: () => {},
 //   };
 //
-//   Avo.initAvo({ env: Avo.AvoEnv.Dev }, {}, consoleDestination);
+//   // Dev while you run `npm run dev`, Prod in `npm run build`.
+//   const env = import.meta.env.PROD ? Avo.AvoEnv.Prod : Avo.AvoEnv.Dev;
+//   Avo.initAvo({ env }, {}, consoleDestination);
 //
 // The arguments after the options depend on your sources and destinations in Avo;
 // the generated initAvo signature tells you what it expects.
