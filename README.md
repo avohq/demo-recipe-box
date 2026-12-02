@@ -37,6 +37,16 @@ grep -rn "TODO(Avo)" src
 
 Open the app, click around, and watch the events in the browser console or in the [Avo web debugger](https://www.avo.app/docs/implementation/start-using-visual-debugger).
 
+### Optional: add Avo Inspector
+
+[Inspector](https://www.avo.app/docs/inspector/start-using-inspector) shows how the events the app actually sends compare with your tracking plan. It receives event and property names and types, not values.
+
+1. In Avo, open the **Sources** tab, pick this app's source and set up Inspector there. Then run `npx avo pull` again. The generated file now has an `inspector` option on `initAvo` and an `avoInspectorApiKey` constant.
+2. `npm install --save-exact avo-inspector`
+3. Create the Inspector and pass it to `initAvo`. There's an example at the bottom of `src/analytics.ts`.
+
+Docs: [Inspector with Avo Codegen](https://www.avo.app/docs/implementation/guides/start-using-inspector-with-avo-codegen)
+
 ## Using an AI coding agent
 
 `.mcp.json` registers the [Avo MCP server](https://www.avo.app/docs/reference/avo-mcp/overview) (`https://mcp.avo.app/mcp`), so an agent such as Claude Code or Cursor can read your tracking plan and propose changes on an Avo branch. You sign in with your Avo account the first time it connects. `AGENTS.md` gives the agent the Avo conventions for this repo.
@@ -53,6 +63,5 @@ Open the app, click around, and watch the events in the browser console or in th
 ## More
 
 - [What Avo Codegen is](https://www.avo.app/docs/implementation/avo-codegen-overview)
-- [Avo Inspector](https://www.avo.app/docs/inspector/start-using-inspector), to see how what you send compares to the plan
 
 All data in this app is made up.
