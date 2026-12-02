@@ -8,9 +8,11 @@ It's a recipe list with a cuisine filter, a recipe link and a "Save recipe" butt
 Requires Node 20.19 or later.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
+
+`npm ci` installs exactly the versions in `package-lock.json`. `.npmrc` sets `ignore-scripts=true`, so no dependency runs code when it's installed.
 
 ## Add Avo Codegen
 
@@ -21,7 +23,7 @@ grep -rn "TODO(Avo)" src
 ```
 
 1. **Define the tracking plan in Avo.** Create a source for this app (platform: Web, language: TypeScript) and add the events you want, for example *Recipe Viewed* and *Recipe Saved*.
-2. **Generate the code.** The Avo CLI comes with `npm install`:
+2. **Generate the code.** The Avo CLI is installed with the other dependencies:
    ```sh
    npx avo login
    npx avo init     # links this folder to your Avo workspace
