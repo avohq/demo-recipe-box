@@ -1,7 +1,7 @@
 # Recipe Box
 
 A small React + TypeScript app (built with Vite) for trying out [Avo](https://www.avo.app) on a codebase that isn't your own.
-It's a recipe list with a cuisine filter, a recipe link and a "Save recipe" button. It has no analytics yet. Adding them is the exercise.
+You can search and filter recipes, save them, open a recipe to rate or share it, add its ingredients to a shopping list, and cook it step by step. It has no analytics yet. Adding them is the exercise.
 
 ## Run the app
 
@@ -33,11 +33,11 @@ grep -rn "TODO(Avo)" src
    Docs: [Using the Avo CLI](https://www.avo.app/docs/implementation/cli)
 3. **Initialize Avo** in `src/analytics.ts`. The file has an example that logs events to the browser console, so you don't need a real analytics destination for the pilot. It uses Avo's Dev environment under `npm run dev` and Prod in production builds.
    Docs: [Codegen in TypeScript](https://www.avo.app/docs/reference/avo-codegen/programming-languages/typescript), [Destinations](https://www.avo.app/docs/reference/avo-codegen/destinations)
-4. **Call the generated functions** where the TODOs are in `src/components/RecipeCard.tsx`, then run `npm run typecheck`. Codegen's types catch missing or wrong properties at compile time.
+4. **Call the generated functions** where the `TODO(Avo)` markers are in `src/App.tsx`, which handles every user action, then run `npm run typecheck`. Codegen's types catch missing or wrong properties at compile time.
 
 Open the app, click around, and watch the events in the browser console or in the [Avo web debugger](https://www.avo.app/docs/implementation/start-using-visual-debugger).
 
-### Optional: add Avo Inspector
+## Add Avo Inspector
 
 [Inspector](https://www.avo.app/docs/inspector/start-using-inspector) shows how the events the app actually sends compare with your tracking plan. It receives event and property names and types, not values.
 
@@ -56,9 +56,10 @@ Docs: [Inspector with Avo Codegen](https://www.avo.app/docs/implementation/guide
 | Path | What it is |
 | --- | --- |
 | `src/analytics.ts` | Where Avo is initialized (empty until you set it up) |
-| `src/components/RecipeCard.tsx` | The recipe link and Save button, the two interactions to track |
+| `src/App.tsx` | Every user action (search, filter, save, rate, share, shopping list, cooking mode), each with a `TODO(Avo)` |
+| `src/components/` | The UI; no tracking code goes here |
 | `src/session.ts` | A fake signed-in user, useful for identify calls and user properties |
-| `src/recipes.ts` | Sample recipe data |
+| `src/recipes.ts` | Sample recipes, with ingredients and steps |
 
 ## More
 

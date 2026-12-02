@@ -28,7 +28,7 @@
 // The arguments after the options depend on your sources and destinations in Avo;
 // the generated initAvo signature tells you what it expects.
 //
-// TODO(Avo, optional): Add Avo Inspector, so Avo can compare what the app actually sends
+// TODO(Avo): Add Avo Inspector, so Avo can compare what the app actually sends
 // with the tracking plan. Inspector receives event and property names and types, not values.
 //   1. In Avo, open the Sources tab, pick this app's source and set up Inspector there.
 //      Then run `npx avo pull` again: the generated file gets an `inspector` option on

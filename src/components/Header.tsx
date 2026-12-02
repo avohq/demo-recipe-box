@@ -1,7 +1,12 @@
 import { currentUser } from "../session";
-import { LogoMark } from "./icons";
+import { ListIcon, LogoMark } from "./icons";
 
-export function Header() {
+interface Props {
+  listCount: number;
+  onOpenList: () => void;
+}
+
+export function Header({ listCount, onOpenList }: Props) {
   return (
     <header className="header">
       <div className="header-inner">
@@ -9,6 +14,11 @@ export function Header() {
           <LogoMark />
           <span>Recipe Box</span>
         </a>
+        <button className="header-button" onClick={onOpenList}>
+          <ListIcon />
+          Shopping list
+          {listCount > 0 && <span className="badge">{listCount}</span>}
+        </button>
         <div className="avatar" title={currentUser.email}>JL</div>
       </div>
     </header>

@@ -5,32 +5,20 @@ interface Props {
   recipe: Recipe;
   saved: boolean;
   onOpen: (recipe: Recipe) => void;
-  onSave: (recipe: Recipe) => void;
+  onToggleSave: (recipe: Recipe) => void;
 }
 
-export function RecipeCard({ recipe, saved, onOpen, onSave }: Props) {
-  const open = () => {
-    // TODO(Avo): track that a recipe was viewed, e.g. Avo.recipeViewed({ ... }).
-    // The recipe (id, name, cuisine, cook time) is available as `recipe`.
-    onOpen(recipe);
-  };
-
-  const save = () => {
-    // TODO(Avo): track that a recipe was saved, e.g. Avo.recipeSaved({ ... }).
-    // The signed-in user is available from `currentUser` in ../session.
-    onSave(recipe);
-  };
-
+export function RecipeCard({ recipe, saved, onOpen, onToggleSave }: Props) {
   return (
     <li className="recipe">
       <div className={`recipe-tile cuisine-${recipe.cuisine.toLowerCase()}`}>{cuisineCode[recipe.cuisine]}</div>
       <div className="recipe-body">
-        <button className="recipe-name" onClick={open}>
+        <button className="recipe-name" onClick={() => onOpen(recipe)}>
           {recipe.name}
         </button>
         <RecipeMeta recipe={recipe} />
       </div>
-      <button className={`save${saved ? " saved" : ""}`} onClick={save} disabled={saved}>
+      <button className={`save${saved ? " saved" : ""}`} onClick={() => onToggleSave(recipe)} aria-pressed={saved}>
         <BookmarkIcon filled={saved} />
         {saved ? "Saved" : "Save recipe"}
       </button>
@@ -47,4 +35,3 @@ export function RecipeMeta({ recipe }: { recipe: Recipe }) {
     </div>
   );
 }
-
